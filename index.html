@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books API</title>
+</head>
+<body>
+    <h1 style="color: palevioletred; text-decoration: underline;">Book List</h1>
+    <p>Our list of books is the following:</p>
+    <ul id="book-list"></ul>
+
+    <script>
+        fetch('http://localhost:8080/books')
+            .then(response => response.json())
+            .then(data => {
+                const bookList = document.getElementById('book-list');
+                data.forEach(book => {
+                    const listItem = document.createElement('li');
+                    listItem.textContent = `${book.title} by ${book.author}`;
+                    bookList.appendChild(listItem);
+                });
+            })
+            .catch(error => console.error('Fetch error:', error));
+    </script>
+</body>
+</html>
